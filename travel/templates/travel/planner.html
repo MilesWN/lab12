@@ -1,0 +1,27 @@
+<!-- travel/templates/travel/planner.html -->
+{% extends 'travel/base.html' %}
+
+{% block content %}
+  <h1>Планировщик путешествий</h1>
+
+  <form method="post">
+    {% csrf_token %}
+    <label>Тема: {{ form.theme }}</label><br>
+    <label>Язык: {{ form.language }}</label><br>
+    <label>Бюджет: {{ form.budget }}</label><br>
+    <button type="submit">Применить</button>
+  </form>
+
+  <hr>
+
+  <h2>Рекомендуемые направления</h2>
+  {% for place in destinations %}
+    <div style="margin: 15px 0; padding: 10px; border-left: 4px solid #007bff;">
+      <h3>{{ place.name }}</h3>
+      <p>{{ place.description }}</p>
+      <small>Бюджет: {{ place.budget }}</small>
+    </div>
+  {% empty %}
+    <p>Нет подходящих направлений.</p>
+  {% endfor %}
+{% endblock %}
